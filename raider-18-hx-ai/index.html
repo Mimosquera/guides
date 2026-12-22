@@ -148,6 +148,8 @@ ol.steps+.warn,ol.steps+.small{margin-top:20px}
 .t::before{content:"["}.t::after{content:"]"}.t.c{color:var(--ink);font-weight:700}
 .tags{font-size:15px}.tags .t{font-size:inherit}.tags .t::before,.tags .t::after,.legend .t::before,.legend .t::after,#vfrom .t::before,#vfrom .t::after,.pc .t::before,.pc .t::after,.src li>.t::before,.src li>.t::after{content:none}.tags .t:not(:last-child)::after{content:", "}
 
+.links a{display:inline-flex;align-items:center;min-height:44px}.rail .links li{padding:0}.src.links li{padding:4px 0}.refsrc{margin-top:36px}.refsrc h2{font-size:18px}.refsrc ul{list-style:none;margin:6px 0 0;padding:0}
+
 /* pictures */
 .shot{position:relative;margin:14px 0 0;overflow:hidden}
 .shot.strip .big{top:0;right:0}
@@ -789,6 +791,7 @@ document.querySelectorAll('.cmd button').forEach(b=>b.addEventListener('click',a
 <script>
 /* Guide behaviour: pages, step ticks, search, full screen, part filter. The 3D viewer script runs first and exposes RG. */
 (()=>{
+const RG=window.RG||{P:{}},KEY=document.documentElement.dataset.key||'r18';   // a guide without the stage viewer has no RG; each guide keeps its own ticks
 const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -822,21 +825,21 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 addEventListener('hashchange',()=>route());
 
 /* ---- steps: tap the number when it's done */
-let done=store.get('r18-done',{});
+let done=store.get(KEY+'-done',{});
 const paint=()=>{
  $$('.view[data-job]').forEach(v=>{const li=$$('ol.steps>li',v),n=li.filter(x=>done[x.id]).length;
   li.forEach(x=>{const on=!!done[x.id];x.classList.toggle('done',on);x.querySelector('.tick').setAttribute('aria-pressed',on)});
   v.querySelector('.n').textContent=n?n+' of '+li.length+' done':li.length+(v.dataset.kind==='Symptom'||v.id==='prep'?' checks':' steps');v.querySelector('.meter i').style.width=n/li.length*100+'%';v.querySelector('.again').hidden=!n;
   $$('.pre a[href="#'+v.id+'"]').forEach(a=>a.classList.toggle('ok',n===li.length))});
 };
-$$('.tick').forEach(b=>b.addEventListener('click',()=>{const li=b.closest('li');if(done[li.id])delete done[li.id];else done[li.id]=1;store.set('r18-done',done);paint()}));
-$$('.again').forEach(b=>b.addEventListener('click',()=>{const v=b.closest('.view');$$('ol.steps>li',v).forEach(x=>delete done[x.id]);store.set('r18-done',done);paint();v.querySelector('.tick').focus({preventScroll:true})}));
+$$('.tick').forEach(b=>b.addEventListener('click',()=>{const li=b.closest('li');if(done[li.id])delete done[li.id];else done[li.id]=1;store.set(KEY+'-done',done);paint()}));
+$$('.again').forEach(b=>b.addEventListener('click',()=>{const v=b.closest('.view');$$('ol.steps>li',v).forEach(x=>delete done[x.id]);store.set(KEY+'-done',done);paint();v.querySelector('.tick').focus({preventScroll:true})}));
 paint();
 
 /* ---- side notes: one by one, or all at once (remembered) */
 const notes=all=>{$$('.more-d').forEach(d=>d.open=all);$$('.notes').forEach(b=>{b.textContent=all?'Close all notes':'Open all notes';b.setAttribute('aria-pressed',all)})};
-let all=store.get('r18-notes',false);notes(all);
-$$('.notes').forEach(b=>b.addEventListener('click',()=>{const y=b.getBoundingClientRect().top;all=!all;store.set('r18-notes',all);notes(all);scrollBy(0,b.getBoundingClientRect().top-y)}));
+let all=store.get(KEY+'-notes',false);notes(all);
+$$('.notes').forEach(b=>b.addEventListener('click',()=>{const y=b.getBoundingClientRect().top;all=!all;store.set(KEY+'-notes',all);notes(all);scrollBy(0,b.getBoundingClientRect().top-y)}));
 
 /* ---- home: hovering a label lights its part, and the other way round */
 $$('.map [data-k]').forEach(e=>{const f=on=>()=>$$('.map [data-k="'+e.dataset.k+'"]').forEach(x=>x.classList.toggle('lit',on));
@@ -847,7 +850,7 @@ $$('.map [data-k]').forEach(e=>{const f=on=>()=>$$('.map [data-k="'+e.dataset.k+
 const cs=$$('.pc'),pq=$('pcq'),fb=$$('.pcf button');let g='all';
 const sift=()=>{const w=pq.value.trim().toLowerCase();let k=0;cs.forEach(c=>{const on=(g==='all'||c.dataset.g.split(' ').includes(g))&&(!w||c.dataset.n.includes(w));c.hidden=!on;k+=on});$('pcn').textContent=k?k+' of '+cs.length+' kinds of part. ~ means estimated height.':'No part matches. Try a shorter word, or choose All.'};
 const setG=x=>{g=x;fb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===x));sift()};
-fb.forEach(b=>b.addEventListener('click',()=>setG(b.dataset.g)));pq.addEventListener('input',sift);sift();
+fb.forEach(b=>b.addEventListener('click',()=>setG(b.dataset.g)));if(pq){pq.addEventListener('input',sift);sift()}
 
 /* ---- search: one box for everything */
 const F=$('find'),fq=$('fq'),fres=$('fres'),fc=$('fcount');
@@ -875,7 +878,7 @@ function run(){
    for(const x of d.parts){const n=qs.reduce((a,q)=>a+(has(x.tk,q)?1:0),0);if(n>bn){bn=n;best=x}}
    out.push({d,score:score+(hit===qs.length?4:0),best})}
   out.sort((a,b)=>b.score-a.score);out=out.slice(0,9);
-  fc.textContent=out.length?out.length+(out.length===1?' result':' results'):'Nothing found. Try a part (fan, battery, SSD) or a problem (hot, no power).'}
+  fc.textContent=out.length?out.length+(out.length===1?' result':' results'):'Nothing found. '+(document.documentElement.dataset.hint||'Try a part (fan, battery, SSD) or a problem (hot, no power).')}
  out.forEach(r=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';
   b.innerHTML=`<span class="ty">${r.d.type}</span><b>${esc(r.d.title)}</b><span class="fs">${r.best?mark(r.best.t,qs):esc(r.d.sub)}</span>`;
   b.addEventListener('click',()=>{F.close();
@@ -939,12 +942,12 @@ const open=async(e,btn)=>{if(el)return;from=btn;el=e;z=1;
  try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen()}catch(_){}
  wasFs=!!document.fullscreenElement;const im=el.querySelector('img');im.dataset.sz=im.sizes;im.sizes='300vw';el.before(hole);H.append(el);['fsprev','fsnext','fsview'].forEach(i=>$(i).hidden=!isV());D.showModal();title();size();$('fsx').focus()};
 const shut=()=>{if(!el)return;const im=el.querySelector('img');im.sizes=im.dataset.sz;hole.replaceWith(el);el=null;if(D.open)D.close();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});from.focus({preventScroll:true});from.scrollIntoView({block:'nearest'})};
-$('vfull').addEventListener('click',e=>open(document.querySelector('#vpanel .vin'),e.currentTarget));
+$('vfull')?.addEventListener('click',e=>open(document.querySelector('#vpanel .vin'),e.currentTarget));
 $$('.shot').forEach(s=>{const p=s.querySelector('.pr'),b=s.querySelector('.big');b.addEventListener('click',()=>open(p,b));p.addEventListener('click',()=>open(p,b))});
 $('fsx').addEventListener('click',shut);D.addEventListener('cancel',e=>{e.preventDefault();isV()&&!$('vclear').hidden?$('vclear').click():shut()});
 D.addEventListener('close',shut);document.addEventListener('fullscreenchange',()=>{if(wasFs&&!document.fullscreenElement){wasFs=false;shut()}});
 G.addEventListener('click',e=>{if(isV()&&!e.target.closest('.hit')&&!$('vclear').hidden)$('vclear').click()});
-new ResizeObserver(()=>size(true)).observe(G);new MutationObserver(()=>{if(el){title();size(true)}}).observe($('viewer'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+new ResizeObserver(()=>size(true)).observe(G);if($('viewer'))new MutationObserver(()=>{if(el){title();size(true)}}).observe($('viewer'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});
 $('fsprev').addEventListener('click',()=>RG.step(-1));$('fsnext').addEventListener('click',()=>RG.step(1));
 $('fsview').addEventListener('click',()=>document.querySelector('.vview button[aria-pressed=false]').click());
 $('fsin').addEventListener('click',()=>{z=Math.min(5,z*1.5);size(true)});$('fsout').addEventListener('click',()=>{z=Math.max(1,z/1.5);size(true)});

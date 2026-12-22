@@ -117,6 +117,8 @@ button{font:inherit;color:inherit}
 .link{border:0;background:none;color:var(--act);font-weight:600;font-size:16px;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .rail .btn{width:100%}
 .above{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+/* the same part going back in: a second list under its own heading, with a link between the two */
+.above{flex-wrap:wrap}.above h2{margin-right:auto}.above .jump{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px}.again2{border-top:1px solid var(--ink);padding-top:22px;margin-top:6px}
 ol.steps{list-style:none;margin:0;padding:0}
 ol.steps>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:0 0 34px;scroll-margin:96px}
 .tick{width:44px;height:44px;border:1.5px solid var(--act);background:none;color:var(--act);font-weight:700;font-size:19px;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -827,10 +829,10 @@ addEventListener('hashchange',()=>route());
 /* ---- steps: tap the number when it's done */
 let done=store.get(KEY+'-done',{});
 const paint=()=>{
- $$('.view[data-job]').forEach(v=>{const li=$$('ol.steps>li',v),n=li.filter(x=>done[x.id]).length;
+ $$('.view[data-job]').forEach(v=>{const li=$$('ol.steps>li',v),n=li.filter(x=>done[x.id]).length,out=li.filter(x=>!x.parentElement.classList.contains('refit'));
   li.forEach(x=>{const on=!!done[x.id];x.classList.toggle('done',on);x.querySelector('.tick').setAttribute('aria-pressed',on)});
   v.querySelector('.n').textContent=n?n+' of '+li.length+' done':li.length+(v.dataset.kind==='Symptom'||v.id==='prep'?' checks':' steps');v.querySelector('.meter i').style.width=n/li.length*100+'%';v.querySelector('.again').hidden=!n;
-  $$('.pre a[href="#'+v.id+'"]').forEach(a=>a.classList.toggle('ok',n===li.length))});
+  $$('.pre a[href="#'+v.id+'"]').forEach(a=>a.classList.toggle('ok',out.every(x=>done[x.id])))});
 };
 $$('.tick').forEach(b=>b.addEventListener('click',()=>{const li=b.closest('li');if(done[li.id])delete done[li.id];else done[li.id]=1;store.set(KEY+'-done',done);paint()}));
 $$('.again').forEach(b=>b.addEventListener('click',()=>{const v=b.closest('.view');$$('ol.steps>li',v).forEach(x=>delete done[x.id]);store.set(KEY+'-done',done);paint();v.querySelector('.tick').focus({preventScroll:true})}));

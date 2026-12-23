@@ -243,7 +243,7 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
 @media(max-width:760px){.foot a{min-height:44px}.foot b{flex-basis:100%;margin-top:14px}}
 
 /* search */
-.find{padding:0;margin:8vh auto auto;width:min(680px,calc(100vw - 24px));max-height:84dvh;background:var(--bg);color:var(--ink);border:1px solid var(--ink);overflow:hidden}
+.find{padding:0;margin:8vh auto auto;width:min(680px,calc(100vw - 24px));max-height:84vh;max-height:84dvh;background:var(--bg);color:var(--ink);border:1px solid var(--ink);overflow:hidden}
 .find::backdrop,.fsd::backdrop{background:rgba(20,20,20,.6)}
 .find[open]{display:flex;flex-direction:column}
 .find .q{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}.find input{flex:1;min-height:52px;font-size:18px;border:1.5px solid var(--act)}
@@ -255,9 +255,13 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
 @media(max-width:600px){.find{margin-top:12px}}
 
 /* full screen */
-.fsd{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--panel);color:var(--ink)}.fsd[open]{display:flex;flex-direction:column}
-.fsh,.fsb{flex:none;display:flex;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px))}.fsh b{flex:1}.fsb{flex-wrap:wrap;justify-content:center}
-.fsd .btn:disabled{opacity:.4}.fsg{flex:1;min-height:0;overflow:auto;display:flex;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}#fsp{margin:auto;flex:none}#fsp .pr{cursor:default}
+dialog:not([open]){display:none}.fsd{position:fixed;top:0;left:0;z-index:99;border:0;padding:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;background:var(--panel);color:var(--ink)}.fsd[open]{display:flex;flex-direction:column}
+.fsh,.fsb{flex:none;display:flex;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}.fsh{padding-top:max(8px,env(safe-area-inset-top,0px))}.fsb{padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}.fsh b{flex:1;min-width:0;overflow-wrap:anywhere}.fsb{flex-wrap:wrap;justify-content:center}
+.fsd .btn[aria-disabled=true]{opacity:.45;cursor:default}.fsd,.fsg,.fsg *{touch-action:none}.fsg{flex:1;min-height:0;overflow:auto;scrollbar-width:none;display:flex;overscroll-behavior:contain;cursor:zoom-in;user-select:none;-webkit-user-select:none}.fsg::-webkit-scrollbar{display:none}#fsp{margin:auto;flex:none}#fsp .pr,#fsp img{cursor:inherit}#fsp img{-webkit-user-drag:none}.fsg,.fsg *{-webkit-touch-callout:none}.olddlg{position:fixed;left:0;right:0;top:0;z-index:99}.find.olddlg{margin-inline:auto;box-shadow:0 0 0 100vmax rgba(20,20,20,.6)}.fsg.in{cursor:grab}.fsg.drag,.fsg.drag *{cursor:grabbing!important}
+.fsz{display:flex;gap:8px}.fsz .btn{min-width:56px;justify-content:center;font-size:20px}#fsfit{min-width:72px;font-size:16px}
+@media(max-width:600px){.fsz{order:-1;flex-basis:100%;justify-content:center}.fshint{order:-2}.fsz .btn{min-width:72px;min-height:48px}}
+@media(max-height:480px){.fsd[open]{display:grid;grid-template:auto 1fr/1fr auto}.fsg{grid-area:1/1/3/2}.fsh{grid-area:1/2;flex-direction:column;align-items:stretch;width:216px}.fsh b{font-size:15px}.fsb{grid-area:2/2;width:216px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;overflow:auto;touch-action:pan-y}.fsb .fsz{order:-1;flex-basis:auto;gap:4px}.fsb .fsz .btn{min-width:48px;flex:1;padding:0 6px}.fsb .fshint{flex-basis:auto}}
+@media(forced-colors:active){.ring{border-color:Highlight}.lead line{stroke:Highlight}.big,.fsd .btn{border:1px solid ButtonBorder}}.fsg.in .sel{vector-effect:non-scaling-stroke;stroke-width:5px}.fshint{flex:0 0 100%;max-width:none;margin:0;text-align:center;font-size:15px;color:var(--mute)}
 @media print{.bar,.foot,.big,.menu,.link,.rail .btn{display:none!important}body{background:#fff;color:#000}}
 .tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px}.tools li{padding:0 0 20px}.tools b{display:block}.tools .mute{display:block;font-size:16px;margin-top:4px}.tools .t{margin-right:12px}
 .intro{color:var(--mute)}.intro:not(:empty){margin-bottom:20px}
@@ -275,7 +279,7 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
 /* device switcher in the top bar */
 .brand .dev{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px;border:0;background:none;font-weight:700;cursor:pointer}.brand .dev:hover{background:var(--panel)}
 .brand .dev::after{content:"";width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.devs{position:fixed;inset:auto;margin:0;width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 84px);overflow:auto;padding:14px 16px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--ink)}
+.devs{position:fixed;inset:auto;margin:0;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow:auto;padding:14px 16px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--ink)}
 .devs>b{display:block;font-size:15px;color:var(--mute);font-weight:600}.devs ul{list-style:none;margin:0 0 10px;padding:0}
 .devs li a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;min-height:62px;padding:4px 0;color:var(--ink);font-weight:600;text-decoration:none}.devs li img{width:72px;height:54px;background:var(--panel)}
 .devs small{display:block;font-size:14px;font-weight:400;color:var(--mute)}.devs a:hover span,.devs .all:hover{text-decoration:underline;text-underline-offset:3px}.devs a[aria-current]{background:var(--panel)}
@@ -773,8 +777,8 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
 </main>
 <footer class="foot"><div class="wrap"><div><b>Repairs</b><a href="#prep">Before you open it</a><a href="#cover">Bottom cover</a><a href="#battery">Battery</a><a href="#ram">RAM</a><a href="#ssd">SSD</a><a href="#wifi">Wi-Fi card</a><a href="#cooling">Cooling</a><a href="#rebuild">Put it all back together</a></div><div><b>3D model</b><a href="#model">Teardown</a><a href="#outside">Outside</a><a href="#apart">Pulled apart</a><a href="#closeups">Close-ups</a><a href="#allparts">All parts</a></div><div><b>Reference</b><a href="#unit">This laptop</a><a href="#ports">Ports</a><a href="#lights">Lights</a><a href="#keys">Shortcut keys</a><a href="#power">Power</a><a href="#parts">Tell parts apart</a><a href="#sources">Sources</a></div><div><b>Diagnose</b><a href="#fix-power">Won't power on</a><a href="#fix-charge">Won't charge fully</a><a href="#fix-hot">Runs hot</a><a href="#fix-installer">SSD not found</a><a href="#diagnose">All problems</a></div></div></footer>
 <dialog class="find" id="find" aria-label="Search all guides"><div class="q" role="search"><input id="fq" type="search" placeholder="A part or a problem" autocomplete="off" aria-label="Search all guides" aria-describedby="fcount"><button type="button" class="btn" id="fqx">Close</button></div><div class="res"><p id="fcount" class="small" aria-live="polite"></p><ul id="fres" class="fres"></ul></div></dialog>
-<dialog class="fsd" id="fsd" aria-labelledby="fst"><div class="fsh"><b id="fst"></b><button type="button" class="btn main" id="fsx">Close</button></div><div class="fsg" id="fsg"><div id="fsp"></div></div>
-<div class="fsb"><button type="button" class="btn" id="fsprev">Previous stage</button><button type="button" class="btn" id="fsnext">Next stage</button><button type="button" class="btn" id="fsview">Change angle</button><button type="button" class="btn" id="fslab">Hide labels</button><button type="button" class="btn" id="fsout" aria-label="Zoom out">−</button><button type="button" class="btn" id="fsin" aria-label="Zoom in">+</button></div></dialog>
+<dialog class="fsd" id="fsd" aria-labelledby="fst"><div class="fsh"><b id="fst"></b><button type="button" class="btn main" id="fsx">Close</button></div><div class="fsg" id="fsg" tabindex="0" role="group" aria-label="Picture. Plus and minus zoom, arrow keys move, 0 fits it."><div id="fsp"></div></div><p class="vh-sr" id="fslive" aria-live="polite"></p>
+<div class="fsb"><p class="fshint" id="fshint"></p><button type="button" class="btn" id="fsprev">Previous stage</button><button type="button" class="btn" id="fsnext">Next stage</button><button type="button" class="btn" id="fsview">Change angle</button><button type="button" class="btn" id="fslab">Hide labels</button><span class="fsz" role="group" aria-label="Zoom"><button type="button" class="btn" id="fsout" aria-label="Zoom out">−</button><button type="button" class="btn" id="fsfit" aria-label="Fit the whole picture">Fit</button><button type="button" class="btn" id="fsin" aria-label="Zoom in">+</button></span></div></dialog>
 <script>
 {
 const GO={"#battery": "Repair: Battery", "#ram": "Repair: RAM", "#ssd": "Repair: SSD", "#wifi": "Repair: Wi-Fi card", "#cooling": "Repair: Cooling", "#cover": "Repair: Bottom cover", "#ports": "Reference: Ports", "#parts": "Reference: Tell parts apart", "#allparts": "3D model: All parts", "#fix-sound": "Problem: No sound, or the mic doesn't work"};
@@ -944,7 +948,7 @@ const paint=()=>{
   li.forEach(x=>{const on=!!done[x.id];x.classList.toggle('done',on);x.querySelector('.tick').setAttribute('aria-pressed',on)});
   v.querySelector('.n').textContent=n?n+' of '+li.length+' done':li.length+(v.dataset.kind==='Symptom'||v.id==='prep'?' checks':' steps');v.querySelector('.meter i').style.width=n/li.length*100+'%';v.querySelector('.again').hidden=!n;
   const nx=li.find(x=>!done[x.id]),b=v.querySelector('.nextst');b.hidden=!n;b.textContent=nx?'Go to '+label(nx):'All done';b.disabled=!nx;b._to=nx;
-  $$('.toc a[data-k="'+v.id+'"] .mt').forEach(e=>{e.dataset.o??=e.textContent;e.classList.toggle('going',n>0);e.textContent=n?(n<li.length?n+' of '+li.length+' done':'All '+n+' done'):e.dataset.o});
+  $$('.toc a[data-k="'+v.id+'"] .mt').forEach(e=>{if(e.dataset.o===undefined)e.dataset.o=e.textContent;e.classList.toggle('going',n>0);e.textContent=n?(n<li.length?n+' of '+li.length+' done':'All '+n+' done'):e.dataset.o});
   $$('.pre a[href="#'+v.id+'"]').forEach(a=>a.classList.toggle('ok',out.every(x=>done[x.id])))});
 };
 $$('.tick').forEach(b=>b.addEventListener('click',()=>{const li=b.closest('li');if(done[li.id])delete done[li.id];else done[li.id]=1;store.set(KEY+'-done',done);store.set(KEY+'-last',{id:li.closest('.view').id,t:Date.now()});paint();strip()}));
@@ -1022,7 +1026,7 @@ const tone=im=>{if(im._t)return im._t;if(!im.complete||!im.naturalWidth){if(!im.
 const settle=(p,force)=>{const im=p.querySelector('img'),L=$$('.ppin,.spot',p),W=p.clientWidth,map=p.classList.contains('map'),H=im&&im.clientHeight;if(!W||!H||!L.length||(!force&&p._w===W))return;p._w=W;
  const S=p.parentElement,big=S.classList.contains('shot')&&S.querySelector('.big'),small=W<560,rr=small?7:9,gap=6;
  let pen=p.querySelector('.lead');if(!pen){pen=document.createElement('div');pen.className='lead';pen.setAttribute('aria-hidden','true');im.after(pen)}pen.replaceChildren();p.classList.add('co');
- const B=L.map(e=>{e.dataset.x??=parseFloat(e.style.left);e.dataset.y??=parseFloat(e.style.top);e.style.maxWidth='';const to=[[+e.dataset.x,+e.dataset.y]];if(e.dataset.to)to.push(e.dataset.to.split(',').map(Number));
+ const B=L.map(e=>{if(e.dataset.x===undefined)e.dataset.x=parseFloat(e.style.left);if(e.dataset.y===undefined)e.dataset.y=parseFloat(e.style.top);e.style.maxWidth='';const to=[[+e.dataset.x,+e.dataset.y]];if(e.dataset.to)to.push(e.dataset.to.split(',').map(Number));
   const at=to.map(([x,y])=>({x:x*W/100,y:y*H/100})),c=e.classList;return{e,at,x:at.reduce((s,a)=>s+a.x,0)/at.length,y:at[0].y,w:e.offsetWidth,h:e.offsetHeight,on:c.contains('on'),n:c.contains('pnum'),k:c.contains('hot')?' hot':c.contains('q')?' q':''}});
  const T=B.filter(b=>!b.on&&!b.n).sort((a,b)=>a.x-b.x),N=B.filter(b=>!b.on&&b.n),fixed=B.filter(b=>b.on),spots=[...T,...N].flatMap(b=>b.at.map(a=>({x:a.x,y:a.y,b})));
  /* numbers: the clearest of 32 places around the ring; later rounds move any that a later number crowded */
@@ -1054,28 +1058,70 @@ const settle=(p,force)=>{const im=p.querySelector('img'),L=$$('.ppin,.spot',p),W
  N.forEach(b=>{b.e.style.left=b.p.x+'px';b.e.style.top=top+b.p.y+'px';ring(b,b.k)});fixed.forEach(b=>{b.e.style.left=b.x+'px';b.e.style.top=top+b.y+'px'})};
 const ro=new ResizeObserver(es=>es.forEach(e=>settle(e.target)));$$('.pr,.map').forEach(p=>ro.observe(p));document.fonts?.ready.then(()=>$$('.pr,.map').forEach(p=>settle(p,true)));
 
+/* browsers from before 2022 (iPhones before iOS 15.4) have no dialog windows of their own */
+$$('dialog').forEach(d=>{if(d.showModal)return;d.classList.add('olddlg');d.showModal=()=>{d.setAttribute('open','');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true')};d.close=()=>{d.removeAttribute('open');d.dispatchEvent(new Event('close'))};Object.defineProperty(d,'open',{get:()=>d.hasAttribute('open')});
+ d.addEventListener('keydown',e=>{if(e.key==='Escape')d.dispatchEvent(new Event('cancel',{cancelable:true}))})});
+
 /* ---- full screen: the real picture moves in and back out, so taps and labels keep working */
 const D=$('fsd'),G=$('fsg'),H=$('fsp'),hole=document.createComment('fs');let el=null,from=null,z=1,wasFs=false;
 /* pages load pictures up to 1600 px; the 4K copy loads only in full screen */
 const hd=(im,on)=>{const s=im.srcset.replace(/, \S+_xl\.webp \d+w/,'');im.srcset=on&&im.dataset.xl?s+', '+im.getAttribute('src').replace(/(_s|_t)?\.webp/,'_xl.webp')+' '+im.dataset.xl+'w':s};
 const isV=()=>el&&el.classList.contains('vin');
-const size=keep=>{if(!el)return;const im=el.querySelector('img'),r=(im.naturalWidth||im.width)/(im.naturalHeight||im.height),W=G.clientWidth,h=G.clientHeight,cx=(G.scrollLeft+W/2)/G.scrollWidth,cy=(G.scrollTop+h/2)/G.scrollHeight;
- H.style.width=Math.floor(Math.min(W,h*r)*z)+'px';if(z===1&&el.classList.contains('co')){settle(el);const x=el.clientHeight-im.clientHeight;H.style.width=Math.floor(Math.min(W,(h-x)*r))+'px'}if(keep){G.scrollLeft=cx*G.scrollWidth-W/2;G.scrollTop=cy*G.scrollHeight-h/2}$('fsout').disabled=z<=1;$('fsin').disabled=z>=5};
+/* zoom: z = 1 fits the whole picture. The fit comes from the width and height written on the picture, never from the loaded file: opening before it had loaded used to show it far too big */
+const MAX=8,vp=document.querySelector('meta[name=viewport]'),vp0=vp?.content,still=matchMedia('(prefers-reduced-motion: reduce)');let base=1;
+const finA=()=>{if(H.getAnimations)H.getAnimations().forEach(a=>a.finish())},pic=()=>el.querySelector('img'),wide=()=>{finA();H.style.transform='';H.style.width=Math.floor(base*z)+'px';settle(el);
+ const im=pic(),w=Math.ceil(base*z*1.2);if(w>(+im.dataset.now||0)){im.dataset.now=w;const q=new Image(),ok=()=>{if(el&&pic()===im&&+im.dataset.now===w)im.sizes=w+'px'};q.sizes=w+'px';q.srcset=im.srcset;q.decode?q.decode().then(ok,ok):ok()}      // the 4K copy loads when the zoom needs it, off screen first: Safari shows a blank picture while it swaps
+ ['fsout','fsfit'].forEach(i=>$(i).setAttribute('aria-disabled',z<=1));$('fsin').setAttribute('aria-disabled',z>=MAX);G.classList.toggle('in',z>1);say();if(z>1)$('fshint').style.visibility='hidden'};
+let told=0;const say=()=>{clearTimeout(told);told=setTimeout(()=>{if(el)$('fslive').textContent=z>1?'Zoomed to '+Math.round(z*100)+' percent':'Whole picture showing'},400)};      // for screen readers
+const spot=(x,y)=>{const r=pic().getBoundingClientRect();return[lim((x-r.left)/r.width,0,1),lim((y-r.top)/r.height,0,1)]};      // where on the picture a point on the screen is
+const mid=()=>{const r=G.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+const put=([u,v],x,y)=>{const r=pic().getBoundingClientRect();G.scrollLeft+=r.left+u*r.width-x;G.scrollTop+=r.top+v*r.height-y};
+const size=()=>{if(!el)return;finA();const im=pic(),r=(+im.getAttribute('width')||im.naturalWidth||4)/(+im.getAttribute('height')||im.naturalHeight||3),W=G.clientWidth,h=G.clientHeight-2,c=mid(),at=spot(...c);if(!W||h<1)return;   // 2 px spare for rounding
+ base=Math.min(W,h*r);for(let k=0;k<3;k++){H.style.width=Math.floor(base)+'px';settle(el);const n=Math.min(W,(h-el.clientHeight+im.clientHeight)*r);if(n>=base)break;base=Math.max(n,80)}
+ wide();put(at,...c)};
+const zoom=(n,x,y,smooth)=>{n=lim(n,1,MAX);if(!el||n===z)return;finA();const c=x==null?mid():[x,y],at=spot(...c),o=H.getBoundingClientRect();z=n<1.02?1:n;wide();put(at,...c);
+ if(smooth&&!still.matches&&H.animate&&H.getAnimations){const b=H.getBoundingClientRect();H.style.transformOrigin='0 0';H.animate([{transform:`translate(${o.left-b.left}px,${o.top-b.top}px) scale(${o.width/b.width})`},{transform:'none'}],{duration:180,easing:'ease-out'})}};
+/* one finger or the mouse drags, two fingers or the wheel zoom. While fingers move the picture is only stretched; it is laid out again when they lift, so labels stay the right size */
+const on=new Map();let going=null,gs=null,moved=false,kind='mouse',glide=0,tap=null,wt=0;
+const grab=(x,y)=>{finA();const r=H.getBoundingClientRect();return{x,y,cx:x,cy:y,l:r.left,t:r.top,s:1,at:spot(x,y)}};
+const pull=()=>{H.style.transformOrigin='0 0';H.style.transform=`translate(${gs.cx-gs.l-(gs.x-gs.l)*gs.s}px,${gs.cy-gs.t-(gs.y-gs.t)*gs.s}px) scale(${gs.s})`};
+const drop=()=>{if(!gs)return;const q=gs;gs=null;if(!el){H.style.transform='';return}z=lim(z*q.s,1,MAX);if(z<1.02)z=1;wide();put(q.at,q.cx,q.cy)};
+const two=()=>{const[a,b]=[...on.values()];return[(a.x+b.x)/2,(a.y+b.y)/2,Math.hypot(a.x-b.x,a.y-b.y)||1]};
+G.addEventListener('pointerdown',e=>{kind=e.pointerType||'mouse';if(kind==='mouse'&&e.button)return;cancelAnimationFrame(glide);if(!on.size)moved=false;on.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,vx:0,vy:0,t:e.timeStamp});
+ if(on.size===2){clearTimeout(wt);drop();const[x,y,d]=two();gs=grab(x,y);gs.d=d;moved=true}});
+addEventListener('pointermove',e=>{const p=on.get(e.pointerId);if(!p||!el)return;const dx=e.clientX-p.x,dy=e.clientY-p.y,dt=Math.max(1,e.timeStamp-p.t);p.x=e.clientX;p.y=e.clientY;p.t=e.timeStamp;
+ if(on.size===2&&gs){const[x,y,d]=two();gs.cx=x;gs.cy=y;gs.s=lim(z*d/gs.d,.7,MAX)/z;pull();return}
+ if(on.size>1)return;if(!moved){if(Math.hypot(p.x-p.x0,p.y-p.y0)<7)return;moved=true;try{G.setPointerCapture(e.pointerId)}catch(_){}G.classList.add('drag')}
+ p.vx=.6*p.vx+.4*dx/dt;p.vy=.6*p.vy+.4*dy/dt;G.scrollLeft-=dx;G.scrollTop-=dy});
+const lift=e=>{const p=on.get(e.pointerId);if(!p)return;on.delete(e.pointerId);if(gs&&on.size<2)drop();
+ if(on.size){on.forEach(q=>{q.vx=q.vy=0});return}G.classList.remove('drag');
+ if(e.type==='pointerup'&&e.timeStamp-p.t<60&&!still.matches){let{vx,vy}=p,t=performance.now();const go=n=>{const d=Math.min(40,n-t);t=n;vx*=Math.exp(-d/220);vy*=Math.exp(-d/220);G.scrollLeft-=vx*d;G.scrollTop-=vy*d;if(el&&Math.hypot(vx,vy)>.03)glide=requestAnimationFrame(go)};if(Math.hypot(vx,vy)>.15)glide=requestAnimationFrame(go)}};
+addEventListener('pointerup',lift);addEventListener('pointercancel',lift);
+G.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault();return}if(e.detail===0)return;       // a drag is not a tap
+ const touch=kind!=='mouse',two=tap&&e.timeStamp-tap.t<320&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<30;tap=two?null:{t:e.timeStamp,x:e.clientX,y:e.clientY};
+ if((!touch&&!isV())||two)zoom(z>1?1:2.5,e.clientX,e.clientY,true)},true);
+G.addEventListener('wheel',e=>{e.preventDefault();if(on.size>1)return;const k=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);if(!gs)gs=grab(e.clientX,e.clientY);gs.s=lim(z*gs.s*Math.exp(-lim(k,-240,240)*(e.ctrlKey?.01:.0022)),1,MAX)/z;pull();clearTimeout(wt);wt=setTimeout(drop,130)},{passive:false});
+/* Safari: a pinch on a Mac trackpad comes as gesture events, not as a wheel. On an iPhone they come on top of the finger events, so they are only stopped there */
+['gesturestart','gesturechange','gestureend'].forEach(t=>D.addEventListener(t,e=>{e.preventDefault();if(on.size||!el)return;if(t==='gestureend')return drop();clearTimeout(wt);if(!gs||t==='gesturestart'){drop();gs=grab(e.clientX,e.clientY)}gs.s=lim(z*e.scale,.7,MAX)/z;pull()},{passive:false}));G.addEventListener('dragstart',e=>e.preventDefault());
+D.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const a={ArrowLeft:[-90,0],ArrowRight:[90,0],ArrowUp:[0,-90],ArrowDown:[0,90]}[e.key];
+ if(e.key==='+'||e.key==='=')zoom(z*1.5,null,null,true);else if(e.key==='-')zoom(z/1.5,null,null,true);else if(e.key==='0')zoom(1,null,null,true);else if(a&&z>1)G.scrollBy(...a);else return;e.preventDefault()});
 const title=()=>{$('fst').textContent=isV()?$('vtitle').textContent+($('vclear').hidden?'':': '+$('vnm').textContent):from.dataset.name;$('fslab').hidden=!el.querySelectorAll('.ppin,.num').length};
-const open=async(e,btn)=>{if(el)return;from=btn;el=e;z=1;
- const root=document.documentElement;if(root.requestFullscreen&&!document.fullscreenElement)await Promise.race([root.requestFullscreen().catch(()=>{}),new Promise(r=>setTimeout(r,500))]);   // some browsers never answer: open anyway
- wasFs=!!document.fullscreenElement;const im=el.querySelector('img');im.dataset.sz=im.sizes;hd(im,true);im.sizes='300vw';el.before(hole);H.append(el);['fsprev','fsnext','fsview'].forEach(i=>$(i).hidden=!isV());D.showModal();history.pushState({fs:1},'');title();size();$('fsx').focus()};
-const shut=()=>{if(!el)return;const im=el.querySelector('img');im.sizes=im.dataset.sz;hd(im,false);hole.replaceWith(el);el=null;if(D.open)D.close();if(history.state?.fs)history.back();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});from.focus({preventScroll:true});from.scrollIntoView({block:'nearest'})};
+const open=async(e,btn)=>{if(going)await going;if(el)return;from=btn;el=e;z=1;
+ const root=document.documentElement,apple=/iPad|iPhone|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;   // iPads leave browser full screen on a swipe down, which is also how a picture is dragged
+ if(!apple&&root.requestFullscreen&&!document.fullscreenElement)await Promise.race([root.requestFullscreen().catch(()=>{}),new Promise(r=>setTimeout(r,500))]);   // some browsers never answer: open anyway
+ wasFs=!!document.fullscreenElement;const im=el.querySelector('img');im.dataset.sz=im.sizes;im.dataset.now=0;im.loading='eager';hd(im,true);if(vp)vp.content=vp0+', maximum-scale=1';el.before(hole);H.append(el);['fsprev','fsnext','fsview'].forEach(i=>$(i).hidden=!isV());D.showModal();history.pushState({fs:1},'');title();$('fshint').textContent=matchMedia('(pointer: coarse)').matches?'Pinch or double-tap to zoom':isV()?'Scroll or double-click to zoom':'Scroll or click to zoom';$('fshint').style.visibility='';size();G.scrollTo(0,0);$('fsx').focus()};
+const shut=()=>{if(!el)return;clearTimeout(wt);cancelAnimationFrame(glide);on.clear();gs=null;H.style.transform='';const im=pic();im.sizes=im.dataset.sz;hd(im,false);if(vp)vp.content=vp0;hole.replaceWith(el);el=null;if(D.open)D.close();if(history.state?.fs){going=new Promise(r=>{addEventListener('popstate',r,{once:true});setTimeout(r,500)}).then(()=>{going=null});history.back()};if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});from.focus({preventScroll:true});from.scrollIntoView({block:'nearest'})};
 $('vfull')?.addEventListener('click',e=>open(document.querySelector('#vpanel .vin'),e.currentTarget));
 $$('.shot').forEach(s=>{const p=s.querySelector('.pr'),b=s.querySelector('.big');b.addEventListener('click',()=>open(p,b));p.addEventListener('click',()=>open(p,b))});
 $('fsx').addEventListener('click',shut);D.addEventListener('cancel',e=>{e.preventDefault();isV()&&!$('vclear').hidden?$('vclear').click():shut()});
-let re=0;D.addEventListener('close',()=>{re?re--:shut()});addEventListener('popstate',()=>{if(el)shut()});   // the Back button closes the picture, not the page
-document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement&&D.open&&!wasFs){wasFs=true;re++;D.close();D.showModal();$('fsx').focus();return}if(wasFs&&!document.fullscreenElement){wasFs=false;shut()}});
+D.addEventListener('close',()=>{if(!D.open)shut()});   // this can arrive late, when the next picture is already open
+addEventListener('popstate',()=>{if(el)shut()});   // the Back button closes the picture, not the page
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement&&D.open&&!wasFs){wasFs=true;D.close();D.showModal();$('fsx').focus();return}if(wasFs&&!document.fullscreenElement){wasFs=false;shut()}});
 G.addEventListener('click',e=>{if(isV()&&!e.target.closest('.hit')&&!$('vclear').hidden)$('vclear').click()});
-new ResizeObserver(()=>size(true)).observe(G);if($('viewer'))new MutationObserver(()=>{if(el){title();size(true)}}).observe($('viewer'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+new ResizeObserver(()=>size()).observe(G);if($('viewer'))new MutationObserver(()=>{if(el){title();size()}}).observe($('viewer'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});
 $('fsprev').addEventListener('click',()=>RG.step(-1));$('fsnext').addEventListener('click',()=>RG.step(1));
 $('fsview').addEventListener('click',()=>document.querySelector('.vview button[aria-pressed=false]').click());
-$('fsin').addEventListener('click',()=>{z=Math.min(5,z*1.5);size(true)});$('fsout').addEventListener('click',()=>{z=Math.max(1,z/1.5);size(true)});
+$('fsin').addEventListener('click',()=>zoom(z*1.6,null,null,true));$('fsout').addEventListener('click',()=>zoom(z/1.6,null,null,true));$('fsfit').addEventListener('click',()=>zoom(1,null,null,true));
 $('fslab').addEventListener('click',e=>{const off=document.body.classList.toggle('nolab');e.currentTarget.textContent=off?'Show labels':'Hide labels'});
 
 route(true);

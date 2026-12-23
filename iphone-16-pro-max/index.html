@@ -201,13 +201,12 @@ ol.steps+.warn,ol.steps+.small{margin-top:20px}
 .about{margin-top:36px;max-width:900px}
 .idl{list-style:none;padding:0;margin:0;display:grid;gap:10px}.idl b{color:var(--ink)}
 [hidden]{display:none!important}
-@media(max-width:1000px){.viewer{grid-template-columns:minmax(0,1fr)}.side{display:flex;flex-direction:column}.side #pick{order:-1;margin-bottom:18px}}
+@media(max-width:1000px){.viewer{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.stages button{flex-direction:column;gap:2px;font-size:14px;min-height:64px;padding:6px 3px}}
 
-/* 3D model of the guides built with build_guide.py: 5 to 8 stages, part info right under the picture on small screens */
+/* stages of every guide's 3D model: 5 to 8 of them */
 .stages.many{grid-template-columns:repeat(var(--n),1fr);background:var(--panel)}.stages.many button{min-width:0}
 .vin .tiny.hit{stroke-width:26}.vin .tiny.sel{stroke-width:9}.golinks{display:grid;gap:8px;margin-top:4px!important}.golinks .btn{justify-content:center;text-align:center}
-@media(max-width:1000px){.many+.viewer #pick{order:0;margin-bottom:0}}
 @media(max-width:1000px) and (min-width:761px){.stages.many button{flex-direction:column;gap:2px;font-size:15px;min-height:64px}}
 @media(max-width:760px){.stages.many{grid-template-columns:repeat(4,1fr)}.stages.many.n5{grid-template-columns:repeat(5,1fr)}.stages.many.n6{grid-template-columns:repeat(3,1fr)}.stages.many button{border-bottom:1px solid var(--line)}}
 

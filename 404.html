@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Page not found | Repair guides</title><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161616'/%3E%3Cpath d='M21 6a6 6 0 0 0-6 8L6 23l3 3 9-9a6 6 0 0 0 8-6l-4 3-3-3z' fill='%235aa2f5'/%3E%3C/svg%3E">
+<script>(d=>{d.documentElement.classList.add('js');const f=e=>{const i=e.target;if(i.tagName==='IMG'){i.classList.add('got');i.classList.remove('swap');i.classList.toggle('lost',e.type==='error')}};d.addEventListener('load',f,true);d.addEventListener('error',f,true);addEventListener('online',()=>d.querySelectorAll('img.lost').forEach(i=>{i.classList.remove('lost','got');i.src=i.src}))})(document)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* Shared by the website's front page and every guide */
+/* Black on white. Blue (--mark) only points at hardware or at what you picked: --fill behind white text, --tint behind black text. Red only means danger. See DESIGN.md */
+:root{color-scheme:light;--bg:#fff;--panel:#f1f1ef;--line:#d6d6d2;--line2:#85857f;--ink:#161616;--mute:#55554f;--act:#161616;--on:#fff;--mark:#1d78e8;--fill:#186ed9;--tint:#d9e8fc;--red:#b00020;--gut:max(20px,env(safe-area-inset-left,0px));--wrap:1200px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding-inline:var(--gut)}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,3.4vw,42px);line-height:1.1;font-weight:700}
+h2{font-size:clamp(23px,2.4vw,28px);line-height:1.18;font-weight:700}
+h3{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.005em}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--act);text-underline-offset:3px}
+img{display:block;max-width:100%}
+/* until a picture arrives: the outline of what is in it (tools/skeleton.py). Still, never moving */
+.js img:not(.got){background-image:var(--sk,none);background-position:center;background-size:contain;background-repeat:no-repeat;color:transparent}.js img.swap{object-position:-300vw 0}
+.lede{font-size:clamp(18px,1.6vw,20px);line-height:1.5;color:var(--mute);margin:10px 0 0;max-width:58ch}
+.small{font-size:15px;color:var(--mute)}.mute{color:var(--mute)}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.vh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the page behind an open menu or window stays put */
+html.held{overflow:hidden}.held body{padding-right:var(--sb,0px)}
+.skip{position:absolute;left:8px;top:-80px;z-index:50;background:var(--act);color:var(--on);font-weight:700;padding:12px 16px}.skip:focus{top:8px}
+
+/* clear button in ink, like the other controls */
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-left:8px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' stroke='%23161616' stroke-width='2.5' fill='none'/%3E%3C/svg%3E")}
+
+/* top bar */
+.bar{background:var(--bg);border-bottom:1px solid var(--ink);position:sticky;top:0;z-index:20}
+.bar .wrap{display:flex;align-items:center;gap:8px;min-height:64px}
+.brand{display:flex;align-items:center;gap:4px;margin-right:auto;font-weight:700;white-space:nowrap}
+.brand a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;gap:10px;padding-inline:4px}
+.brand a:hover{text-decoration:underline;text-underline-offset:4px}.brand a:first-child{color:var(--mute);font-weight:500}.brand a:only-child{color:var(--ink);font-weight:700}
+.brand svg{width:22px;height:22px;color:var(--act);flex:none}.brand i{color:var(--line2);font-style:normal}
+
+@media(max-width:760px){.bar{position:static}.bar .wrap{min-height:56px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ---- the website's front page (tools/build_site.py) ---- */
+main{padding-block:clamp(28px,4vw,48px) 72px}main:focus{outline:0}ul{list-style:none;margin:0;padding:0}
+.ask{margin-top:18px}.ask label{display:block;font-weight:600;margin-bottom:8px}
+.ask input{width:100%;min-height:60px;padding:8px 18px;font:inherit;font-size:20px;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}.ask input::placeholder{color:var(--mute);opacity:1}
+#count{margin:10px 0 0}#count:empty{display:none}
+.hits{margin-top:6px;border-bottom:1px solid var(--ink)}.hits li+li{border-top:1px solid var(--line)}
+.hits a{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:0 16px;align-items:center;min-height:78px;padding:6px 0;color:var(--ink);text-decoration:none}.hits img,#resume img{width:88px;height:66px;background:var(--panel)}
+.hits b,.hits small{display:block}.hits small,.hits i{font-size:15px;font-style:normal;color:var(--mute)}.hits a:hover b,.kind a:hover b,#resume a:hover b{text-decoration:underline;text-underline-offset:3px}
+#resume{margin-top:30px}#resume h2{font-size:20px}#resume ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}#resume a{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2);color:var(--ink);text-decoration:none}#resume b,#resume small{display:block}#resume small{font-size:15px;color:var(--mute)}
+html{scroll-padding-top:84px}
+.info{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;font-weight:500;color:var(--mute);text-decoration:none}.info:hover{text-decoration:underline}
+.jump{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:14px}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+/* repairs by part: six pictures, then the other parts as words. The open one lists its devices under its row */
+.parts{margin-top:clamp(26px,3.4vw,38px)}.parts h2{font-size:22px}.pics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin-top:16px}.more{display:flex;flex-wrap:wrap;gap:0 30px;margin-top:14px}
+.parts button{display:block;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.pics button{width:100%}.pics button img{display:block;width:100%;height:auto;aspect-ratio:4/3;background:var(--panel);margin-bottom:10px}
+.parts button b{font-size:18px;line-height:1.25;font-weight:600}.more button{min-height:44px}.more button b{font-size:16px}.parts button:hover b{text-decoration:underline;text-underline-offset:3px}
+.parts button b span{white-space:nowrap}.parts button b span::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 3px 10px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.parts [aria-expanded=true] img{outline:2px solid var(--ink)}.parts [aria-expanded=true] b{font-weight:700}.parts [aria-expanded=true] b span::after{transform:rotate(225deg);margin-bottom:-2px}
+.on:not([hidden]){grid-column:1/-1;flex:0 0 100%;padding:18px 20px 12px;background:var(--panel);scroll-margin:16px}.on h3{font-size:18px;margin:0}.on ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 24px;margin-top:8px}.more .on{margin-top:8px}
+.on a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 12px;align-items:center;min-height:60px;color:var(--ink);text-decoration:none}.on img{width:64px;height:48px;background:var(--bg)}.on b,.on small{display:block;line-height:1.35}.on a b{font-weight:600}.on small{font-size:15px;color:var(--mute)}.on a:hover b{text-decoration:underline;text-underline-offset:3px}
+/* families of devices: six across. A family of one or two shares its line with the next small one */
+.kinds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 24px;margin-top:clamp(30px,4vw,44px)}
+.kind{grid-column:span 6}.kind.half{grid-column:span 3}
+.kind h2{font-size:22px}.kind ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin-top:16px}.half ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kind a{display:block;height:100%;color:var(--ink);text-decoration:none}.kind img{width:100%;height:auto;aspect-ratio:4/3;background:var(--panel);margin-bottom:10px}.kind b{display:block;font-size:18px;line-height:1.25}.kind small{display:block;font-size:15px;line-height:1.4;color:var(--mute);margin-top:3px}
+/* problems: one row each, however many devices there are. A row opens to its devices */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start}.idx{margin-top:clamp(44px,5vw,64px)}
+.idx h2{margin-bottom:8px}
+.idx summary{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;list-style:none}.idx summary::-webkit-details-marker{display:none}.idx summary:hover b{text-decoration:underline;text-underline-offset:3px}
+.idx summary::after{content:"";width:9px;height:9px;margin-top:-5px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}.idx [open] summary::after{transform:rotate(225deg);margin-top:5px}
+.idx b{font-weight:600}.idx [open] summary b{font-weight:700}.idx small{font-size:15px;color:var(--mute)}.idx ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;padding-bottom:16px}
+.idx li a{display:block;min-height:54px;padding:6px 0;line-height:1.35;color:var(--ink);text-decoration:none}.idx li b{display:block;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.idx li a:hover b{text-decoration-thickness:2px}.idx li small{display:block}
+.about{margin-top:clamp(44px,5vw,64px);border-top:1px solid var(--ink);padding-top:20px}.about>div{columns:2;column-gap:24px;margin-top:14px}.about p{break-inside:avoid;max-width:58ch}.up{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-weight:600}
+@media(max-width:1000px){.on ul{grid-template-columns:repeat(2,minmax(0,1fr))}.kinds{grid-template-columns:repeat(4,minmax(0,1fr))}.kind{grid-column:span 4}.kind.half{grid-column:span 2}.kind ul{grid-template-columns:repeat(4,minmax(0,1fr))}.half ul{grid-template-columns:repeat(2,minmax(0,1fr))}#resume ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){html{scroll-padding-top:16px}.jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}.jump.names{grid-template-columns:repeat(2,minmax(0,1fr))}.kinds{grid-template-columns:minmax(0,1fr);gap:36px}.two{grid-template-columns:minmax(0,1fr)}.pics{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}.parts .pics button b{font-size:16px}.pics button b span::after{width:7px;height:7px;margin-left:6px}.on:not([hidden]){padding:16px 14px 8px}.on ul{gap:4px 14px}.on a{display:block;padding:8px 0}.on img{display:none}.on a b{font-size:16px}.kind,.kind.half{grid-column:auto}.kind ul,.half ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.idx ul{gap:0 16px}.about>div{columns:1}
+ .hits a{grid-template-columns:88px minmax(0,1fr)}.hits i{display:none}}
+</style></head><body><header class="bar"><div class="wrap"><div class="brand"><a href="/guides/">Repair guides</a></div></div></header>
+<main><div class="wrap"><h1>This page isn't here</h1><p class="lede">The address may be old or have a typing mistake. Pick your device instead.</p>
+<nav class="jump names" aria-label="Guides"><a href="/guides/iphone-16-pro-max/">iPhone 16 Pro Max</a><a href="/guides/iphone-16-pro/">iPhone 16 Pro</a><a href="/guides/iphone-15-pro-max/">iPhone 15 Pro Max</a><a href="/guides/iphone-14/">iPhone 14</a><a href="/guides/iphone-13/">iPhone 13</a><a href="/guides/samsung-s24-ultra/">Galaxy S24 Ultra</a><a href="/guides/samsung-s23-ultra/">Galaxy S23 Ultra</a><a href="/guides/samsung-s23/">Galaxy S23</a><a href="/guides/macbook-air-m1/">MacBook Air M1</a><a href="/guides/raider-18-hx-ai/">MSI Raider 18 HX AI</a><a href="/guides/ps5-cfi-1000/">PlayStation 5</a><a href="/guides/xbox-series-x/">Xbox Series X</a></nav></div></main></body></html>

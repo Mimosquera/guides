@@ -866,7 +866,7 @@ const el=(t,a)=>{const e=document.createElementNS(NS2,t);for(const k in a)e.setA
 const inStage=(p,s)=>{const d=PD['stage'+s+'_top'];return d&&d.parts[p==='conn'?'batplug':p]};
 function draw(announce){
  const key='stage'+V.s+'_'+V.v,d=PD[key];
- vimg.src='img/'+key+'.webp';vimg.srcset='img/'+key+'_s.webp 800w, img/'+key+'.webp 1600w'+(vimg.dataset.xl&&document.getElementById('fsd').open?', img/'+key+'_xl.webp '+vimg.dataset.xl+'w':'');
+ vimg.src='img/'+key+'.webp';vimg.srcset='img/'+key+'_s.webp 800w, img/'+key+'.webp 1600w'+(vimg.dataset.xl&&document.getElementById('fsd').open?', img/'+key+'_xl.avif '+vimg.dataset.xl+'w':'');
  vimg.width=d.w;vimg.height=d.h;vimg.alt='3D model, stage '+V.s+', '+(V.v==='top'?'seen from above':'angled view')+'. '+ALT[V.s];
  vsvg.setAttribute('viewBox','0 0 '+d.w+' '+d.h);vsvg.replaceChildren();vpins.replaceChildren();
  const sel=V.p==='conn'?'batplug':V.p, sp=d.parts[sel];
@@ -1116,7 +1116,9 @@ $$('dialog').forEach(d=>{if(d.showModal)return;d.classList.add('olddlg');d.showM
 /* ---- full screen: the real picture moves in and back out, so taps and labels keep working */
 const D=$('fsd'),G=$('fsg'),H=$('fsp'),hole=document.createComment('fs');let el=null,from=null,z=1,wasFs=false;
 /* pages load pictures up to 1600 px; the 4K copy loads only in full screen */
-const hd=(im,on)=>{const s=im.srcset.replace(/, \S+_xl\.webp \d+w/,'');im.srcset=on&&im.dataset.xl?s+', '+im.getAttribute('src').replace(/(_s|_t)?\.webp/,'_xl.webp')+' '+im.dataset.xl+'w':s};
+const hd=(im,on)=>{const s=im.srcset.replace(/, \S+_xl\.avif \d+w/,'');im.srcset=on&&im.dataset.xl?s+', '+im.getAttribute('src').replace(/(_s|_t)?\.webp/,'_xl.avif')+' '+im.dataset.xl+'w':s};
+/* a browser that can't open AVIF keeps the 1600 px picture */
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&/_xl\.avif/.test(i.srcset)){delete i.dataset.xl;i.srcset=i.srcset.replace(/, \S+_xl\.avif \d+w/,'')}},true);
 const isV=()=>el&&el.classList.contains('vin');
 /* zoom: z = 1 fits the whole picture. The fit comes from the width and height written on the picture, never from the loaded file: opening before it had loaded used to show it far too big */
 const MAX=8,vp=document.querySelector('meta[name=viewport]'),vp0=vp?.content,still=matchMedia('(prefers-reduced-motion: reduce)');let base=1;

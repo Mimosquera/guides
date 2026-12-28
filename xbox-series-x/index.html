@@ -935,7 +935,7 @@ function info(){
 }
 function draw(say){
  const k=key(V.s,V.v),d=views[k],sp=d.parts[V.p],im=$('vimgel'),g=$('vsvg'),t=tabs[V.s-1],cap=V.v==='top'&&t.top||t.cap;
- im.src='img/'+k+'.webp';im.srcset='img/'+k+'_s.webp 800w, img/'+k+'.webp '+d.w+'w'+(im.dataset.xl&&$('fsd').open?', img/'+k+'_xl.webp '+im.dataset.xl+'w':'');im.width=d.w;im.height=d.h;im.alt='3D model, '+(V.v==='top'?'seen from above':'angled view')+'. '+cap;
+ im.src='img/'+k+'.webp';im.srcset='img/'+k+'_s.webp 800w, img/'+k+'.webp '+d.w+'w'+(im.dataset.xl&&$('fsd').open?', img/'+k+'_xl.avif '+im.dataset.xl+'w':'');im.width=d.w;im.height=d.h;im.alt='3D model, '+(V.v==='top'?'seen from above':'angled view')+'. '+cap;
  g.setAttribute('viewBox','0 0 '+d.w+' '+d.h);g.replaceChildren();
  if(sp){g.append(el('path',{d:'M0 0H'+d.w+'V'+d.h+'H0Z'+sp.d,'fill-rule':'evenodd',class:'dim'}),el('path',{d:sp.d,class:'sel'+(sp.a<2500?' tiny':'')}))}
  Object.entries(d.parts).sort((a,b)=>b[1].a-a[1].a).forEach(([p,o])=>{const h=el('path',{d:o.d,'fill-rule':'evenodd',class:'hit'+(o.a<4000?' tiny':''),'data-p':p});h.addEventListener('click',e=>{e.stopPropagation();toggle(p)});g.append(h)});
@@ -1150,7 +1150,9 @@ $$('dialog').forEach(d=>{if(d.showModal)return;d.classList.add('olddlg');d.showM
 /* ---- full screen: the real picture moves in and back out, so taps and labels keep working */
 const D=$('fsd'),G=$('fsg'),H=$('fsp'),hole=document.createComment('fs');let el=null,from=null,z=1,wasFs=false;
 /* pages load pictures up to 1600 px; the 4K copy loads only in full screen */
-const hd=(im,on)=>{const s=im.srcset.replace(/, \S+_xl\.webp \d+w/,'');im.srcset=on&&im.dataset.xl?s+', '+im.getAttribute('src').replace(/(_s|_t)?\.webp/,'_xl.webp')+' '+im.dataset.xl+'w':s};
+const hd=(im,on)=>{const s=im.srcset.replace(/, \S+_xl\.avif \d+w/,'');im.srcset=on&&im.dataset.xl?s+', '+im.getAttribute('src').replace(/(_s|_t)?\.webp/,'_xl.avif')+' '+im.dataset.xl+'w':s};
+/* a browser that can't open AVIF keeps the 1600 px picture */
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&/_xl\.avif/.test(i.srcset)){delete i.dataset.xl;i.srcset=i.srcset.replace(/, \S+_xl\.avif \d+w/,'')}},true);
 const isV=()=>el&&el.classList.contains('vin');
 /* zoom: z = 1 fits the whole picture. The fit comes from the width and height written on the picture, never from the loaded file: opening before it had loaded used to show it far too big */
 const MAX=8,vp=document.querySelector('meta[name=viewport]'),vp0=vp?.content,still=matchMedia('(prefers-reduced-motion: reduce)');let base=1;

@@ -352,6 +352,9 @@ dialog:not([open]){display:none}.fsd{position:fixed;top:0;left:0;z-index:99;bord
 .mk{font-size:15px}.sq{display:inline-flex;gap:4px;margin-right:9px}.sq i{width:11px;height:11px;border:1.5px solid var(--ink)}.sq .y{background:var(--ink)}
 .pubs{max-width:900px}.pubs summary span{margin-left:auto;font-weight:500;color:var(--mute);font-size:15px;white-space:nowrap}.pubs ul{margin:0}.pubs .links{list-style:none;padding:0;columns:2;column-gap:32px}.pubs .links li{break-inside:avoid}
 @media(max-width:760px){.ag li{grid-template-columns:minmax(0,1fr)}.pubs .links{columns:1}}
+/* words right under a heading or a picture note, on the shared pages (tools/shop.py, tools/craft.py) */
+:is(h2,h3)+.idl{margin-top:12px}.tpic{max-width:560px;margin-top:12px}.tpic+.idl{margin-top:14px}
+.warn .go{display:flex;align-items:center;min-height:44px;width:fit-content;margin-bottom:-8px}
 </style>
 </head>
 <body>
@@ -880,7 +883,9 @@ const settle=(p,force)=>{const im=p.querySelector('img'),L=$$('.ppin,.spot',p),W
  const seg=(c,a,b,x,y)=>{const l=document.createElementNS(SV,'line');l.setAttribute('class',c);l.setAttribute('x1',a);l.setAttribute('y1',b);l.setAttribute('x2',x);l.setAttribute('y2',y);v.append(l)};
  lines.forEach(([a,b,x,y,k])=>seg('o'+k,a,b,x,y));
  N.forEach(b=>{b.e.style.left=b.p.x+'px';b.e.style.top=top+b.p.y+'px';ring(b,b.k)});fixed.forEach(b=>{b.e.style.left=b.x+'px';b.e.style.top=top+b.y+'px'})};
-const ro=new ResizeObserver(es=>es.forEach(e=>settle(e.target)));$$('.pr,.map').forEach(p=>ro.observe(p));document.fonts?.ready.then(()=>$$('.pr,.map').forEach(p=>settle(p,true)));
+const ro=new ResizeObserver(es=>es.forEach(e=>settle(e.target)));$$('.pr,.map').forEach(p=>ro.observe(p));
+/* the labels again when the site's font arrives: measured in the stand-in font, a label can wrap and lose its second line. ready alone can be over before the font is asked for */
+const again_=()=>$$('.pr,.map').forEach(p=>settle(p,true));document.fonts?.ready.then(again_);document.fonts?.addEventListener?.('loadingdone',again_);
 
 /* browsers from before 2022 (iPhones before iOS 15.4) have no dialog windows of their own */
 $$('dialog').forEach(d=>{if(d.showModal)return;d.classList.add('olddlg');d.showModal=()=>{d.setAttribute('open','');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true')};d.close=()=>{d.removeAttribute('open');d.dispatchEvent(new Event('close'))};Object.defineProperty(d,'open',{get:()=>d.hasAttribute('open')});
